@@ -29,11 +29,18 @@
  - ufw status verbose
  - iptables -t nat -A POSTROUTING ! -o docker0 -s 172.17.0.0/16 -j MASQUERADE
 
-#### Step 5 - Set-up new droplet
- - apt-get update
- - apt-get install build-essential git curl zip nano
- - apt-get upgrade
- - apt-get update --fix-missing
+#### Step 5 - Set-up Docker Compose
+ - curl -L https://github.com/docker/compose/releases/download/1.5.2/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose
+ - chmod +x /usr/local/bin/docker-compose
+ - docker-compose --version
+
+#### Step 6 - Set-up Docker Project
+ - cd /opt
+ - git clone https://github.com/sceene/python-flask-nginx-redis-docker-cluster.git .
+ - cd ./app
+ - docker-compose up
+
+# DONE!
 
 
 
