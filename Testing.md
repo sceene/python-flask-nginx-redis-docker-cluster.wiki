@@ -6,7 +6,8 @@ So.. let's watch it work.<br>
 Make sure you have ssh client open and have used "docker-compose up" to start container. <br>
 Have browser window open to: http://162.243.141.82/ (or whatever your ip is)
 
-Refresh the browser a couple times and you should see the nodes rotate in ssh client. node1_1 >> node2_1  >> node3_1 
+Refresh the browser a couple times and you should see the nodes rotate in ssh client. <br>
+node1_1 >> node2_1  >> node3_1 
 
 To see that really work well, use http://loader.io (free) to put some pressure on.
 
