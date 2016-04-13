@@ -1,13 +1,39 @@
-### Step 1 - Digital Ocean Set-up / Create Droplet
+#### Step 1 - Digital Ocean Set-up / Create Droplet
  - One-click Apps | Docker 1.10.3 on 14.04
  - 512mb/1cpu
  - Select region
  - Choose a hostname
 
-### Step 2 - SSH into new droplet and change password (if key is not used)
+#### Step 2 - SSH into new droplet and change password (if key is not used)
  - Droplet Name: docker-512mb-test
  - IP Address: 162.243.141.82
  - Username: root
  - Password: d925afa13db0e4dc
+
+#### Step 3 - Set-up new droplet
+ - apt-get update
+ - apt-get install build-essential git curl zip nano
+ - apt-get upgrade
+ - apt-get update --fix-missing
+
+#### Step 4 - Basic Firewall Set-up
+ - ufw allow 22
+ - ufw allow 80
+ - ufw allow 443
+ - ufw allow in on docker0
+ - sed -i s/DEFAULT_FORWARD_POLICY=\"DROP\"/DEFAULT_FORWARD_POLICY=\"ACCEPT\"/ /etc/default/ufw
+ - ufw default deny incoming
+ - ufw default allow outgoing
+ - ufw enable
+ - ufw reload
+ - ufw status verbose
+ - iptables -t nat -A POSTROUTING ! -o docker0 -s 172.17.0.0/16 -j MASQUERADE
+
+#### Step 5 - Set-up new droplet
+ - apt-get update
+ - apt-get install build-essential git curl zip nano
+ - apt-get upgrade
+ - apt-get update --fix-missing
+
 
 
